@@ -1,5 +1,5 @@
-BOOK_TITLE := The Journey of Reservse Engineering the IBM PC110
-BOOK_SUBTITLE := The missing Documentation
+BOOK_TITLE := Archaeology of the IBM PC110
+BOOK_SUBTITLE := The Missing Documentation: A Reverse-Engineering Field Journal
 BOOK_AUTHOR := Ahmad Byagowi
 BUILD_DIR := build
 BUILD_IMAGES_DIR := $(BUILD_DIR)/images
@@ -31,9 +31,7 @@ $(BUILD_IMAGES_DIR): $(IMAGES) | $(BUILD_DIR)
 	@printf "Synced images to %s\n" "$(BUILD_IMAGES_DIR)"
 
 $(MERGED_MD): $(CHAPTERS) $(BUILD_IMAGES_DIR) | $(BUILD_DIR)
-	@printf "# %s\n\n" "$(BOOK_TITLE)" > "$(MERGED_MD)"
-	@printf "%s\n\n" "$(BOOK_SUBTITLE)" >> "$(MERGED_MD)"
-	@printf "Author: %s\n\n" "$(BOOK_AUTHOR)" >> "$(MERGED_MD)"
+	@printf "" > "$(MERGED_MD)"
 	@for file in $(CHAPTERS); do \
 		cat "$$file" >> "$(MERGED_MD)"; \
 		printf "\n\n" >> "$(MERGED_MD)"; \
@@ -55,7 +53,7 @@ $(OUTPUT_PDF): $(MERGED_MD)
 		--metadata subtitle="$(BOOK_SUBTITLE)" \
 		--metadata author="$(BOOK_AUTHOR)" \
 		--toc \
-		--number-sections \
+		--toc-depth=2 \
 		--resource-path="$(BUILD_DIR):$(BUILD_IMAGES_DIR):$(IMAGES_DIR):." \
 		--pdf-engine="$(PDF_ENGINE)" \
 		-o "$(OUTPUT_PDF)"
